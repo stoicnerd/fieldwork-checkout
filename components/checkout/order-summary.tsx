@@ -27,7 +27,7 @@ export function OrderSummary({
 }: Props) {
   return (
     <section aria-labelledby="summary-heading" className="flex flex-col gap-6">
-      <h2 id="summary-heading" className="font-serif text-2xl">
+      <h2 id="summary-heading" className="font-serif text-xl">
         Your bag
       </h2>
 
