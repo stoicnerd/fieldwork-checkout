@@ -10,7 +10,7 @@ export function OrderConfirmation({ email, total }: { email: string; total: numb
       <div className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground">
         <Check className="size-6" aria-hidden="true" />
       </div>
-      <h2 className="font-serif text-4xl">Thank you</h2>
+      <h2 className="font-serif text-3xl">Thank you</h2>
       <p className="text-pretty text-muted-foreground">
         Your order of <span className="text-foreground">{formatPrice(total)}</span> is confirmed. A
         receipt is on its way to <span className="text-foreground">{email}</span>.
