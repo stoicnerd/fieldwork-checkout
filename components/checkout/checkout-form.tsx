@@ -70,12 +70,12 @@ export function CheckoutForm() {
     <div className="grid gap-10 lg:grid-cols-[1fr_400px] lg:gap-16">
       <form onSubmit={handleSubmit} className="order-2 flex flex-col gap-10 lg:order-1">
         <fieldset className="flex flex-col gap-4">
-          <legend className="mb-4 font-heading text-xl font-medium">Contact</legend>
+          <legend className="mb-4 font-serif text-xl">Contact</legend>
           <Field id="email" label="Email" type="email" autoComplete="email" placeholder="you@example.com" />
         </fieldset>
 
         <fieldset className="grid grid-cols-2 gap-4">
-          <legend className="mb-4 font-heading text-xl font-medium">Shipping</legend>
+          <legend className="mb-4 font-serif text-xl">Shipping</legend>
           <Field id="firstName" label="First name" autoComplete="given-name" />
           <Field id="lastName" label="Last name" autoComplete="family-name" />
           <Field id="address" label="Address" autoComplete="street-address" className="col-span-2" />
@@ -84,7 +84,7 @@ export function CheckoutForm() {
         </fieldset>
 
         <fieldset className="grid grid-cols-2 gap-4">
-          <legend className="mb-4 font-heading text-xl font-medium">Payment</legend>
+          <legend className="mb-4 font-serif text-xl">Payment</legend>
           <Field
             id="cardNumber"
             label="Card number"
