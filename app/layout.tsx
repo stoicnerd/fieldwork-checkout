@@ -1,8 +1,9 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Instrument_Serif } from 'next/font/google'
+import { Geist, Instrument_Serif, Outfit } from 'next/font/google'
 import './globals.css'
 
+const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' })
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
@@ -44,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`light ${geist.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" className={`light ${geist.variable} ${instrumentSerif.variable} ${outfit.variable}`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
