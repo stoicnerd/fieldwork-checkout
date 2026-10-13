@@ -44,16 +44,26 @@ export function CheckoutForm() {
   const [expiry, setExpiry] = useState('')
   const [placedOrder, setPlacedOrder] = useState<{ email: string; total: number } | null>(null)
 
-  const totals = calculateTotals(items, discount)
+  const [totals, setTotals] = useState(() => calculateTotals(initialCart, null))
 
   function updateQuantity(id: string, quantity: number) {
-    setItems((current) =>
+    const nextItems =
       quantity <= 0
-        ? current.filter((item) => item.id !== id)
-        : current.map((item) =>
+        ? items.filter((item) => item.id !== id)
+        : items.map((item) =>
             item.id === id ? { ...item, quantity: Math.min(quantity, MAX_QUANTITY) } : item,
-          ),
-    )
+          )
+    setItems(nextItems)
+    setTotals(calculateTotals(nextItems, discount))
+  }
+
+  function handleApplyDiscount(nextDiscount: Discount) {
+    setDiscount(nextDiscount)
+    setTotals(calculateTotals(items, nextDiscount))
+  }
+
+  function handleRemoveDiscount() {
+    setDiscount(null)
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -138,8 +148,8 @@ export function CheckoutForm() {
             discount={discount}
             totals={totals}
             onQuantityChange={updateQuantity}
-            onApplyDiscount={setDiscount}
-            onRemoveDiscount={() => setDiscount(null)}
+            onApplyDiscount={handleApplyDiscount}
+            onRemoveDiscount={handleRemoveDiscount}
           />
         </div>
       </aside>
