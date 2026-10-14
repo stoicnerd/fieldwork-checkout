@@ -27,7 +27,7 @@ export function OrderSummary({
 }: Props) {
   return (
     <section aria-labelledby="summary-heading" className="flex flex-col gap-6">
-      <h2 id="summary-heading" className="font-serif text-xl">
+      <h2 id="summary-heading" className="font-sans text-xl">
         Your bag
       </h2>
 
@@ -112,7 +112,7 @@ export function OrderSummary({
         <Separator className="my-1.5" />
         <div className="flex items-baseline justify-between">
           <dt className="font-medium">Total</dt>
-          <dd className="font-serif text-2xl tabular-nums">{formatPrice(totals.total)}</dd>
+          <dd className="font-sans text-2xl tabular-nums">{formatPrice(totals.total)}</dd>
         </div>
       </dl>
     </section>
