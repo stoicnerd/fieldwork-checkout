@@ -5,7 +5,7 @@ export default function Page() {
     <div className="min-h-dvh">
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <span className="font-serif text-2xl tracking-tight">Fieldwork</span>
+          <span className="font-sans text-2xl tracking-tight">Fieldwork</span>
           <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
             Secure checkout
           </span>
