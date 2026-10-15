@@ -44,7 +44,7 @@ export function CheckoutForm() {
   const [expiry, setExpiry] = useState('')
   const [placedOrder, setPlacedOrder] = useState<{ email: string; total: number } | null>(null)
 
-  const [totals, setTotals] = useState(() => calculateTotals(initialCart, null))
+  const totals = calculateTotals(items, discount)
 
   function updateQuantity(id: string, quantity: number) {
     const nextItems =
@@ -54,12 +54,10 @@ export function CheckoutForm() {
             item.id === id ? { ...item, quantity: Math.min(quantity, MAX_QUANTITY) } : item,
           )
     setItems(nextItems)
-    setTotals(calculateTotals(nextItems, discount))
   }
 
   function handleApplyDiscount(nextDiscount: Discount) {
     setDiscount(nextDiscount)
-    setTotals(calculateTotals(items, nextDiscount))
   }
 
   function handleRemoveDiscount() {
