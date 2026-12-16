@@ -65,14 +65,14 @@ export function calculateTotals(items: CartItem[], discount: Discount | null) {
     discountAmount = Math.min(discount.value, subtotal)
   }
 
+  const discountedSubtotal = subtotal - discountAmount
   const freeShipping =
-    subtotal === 0 ||
-    subtotal >= FREE_SHIPPING_THRESHOLD ||
+    discountedSubtotal === 0 ||
+    discountedSubtotal >= FREE_SHIPPING_THRESHOLD ||
     (discountApplies && discount.type === 'shipping')
   const shipping = freeShipping ? 0 : SHIPPING_FLAT
-  const taxable = subtotal - discountAmount
-  const tax = Math.round(taxable * TAX_RATE * 100) / 100
-  const total = taxable + shipping + tax
+  const tax = Math.round(discountedSubtotal * TAX_RATE * 100) / 100
+  const total = discountedSubtotal + shipping + tax
 
   return { subtotal, discountAmount, discountApplies, shipping, tax, total }
 }
