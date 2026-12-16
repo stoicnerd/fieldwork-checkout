@@ -3,7 +3,13 @@ import type { CartItem, Discount } from './checkout'
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FLAT, calculateTotals } from './checkout'
 
 const WELCOME10: Discount = { code: 'WELCOME10', label: '10% off your order', type: 'percent', value: 10 }
-const FREESHIP: Discount = { code: 'FREESHIP', label: 'Free shipping', type: 'shipping', value: 0 }
+const FREESHIP: Discount = {
+  code: 'FREESHIP',
+  label: 'Free shipping on orders of $50 or more',
+  type: 'shipping',
+  value: 0,
+  minSubtotal: 50,
+}
 
 // The reported order: one Canvas Overshirt and one Organic Crew Tee, $166 merchandise subtotal.
 const reproCart: CartItem[] = [
@@ -72,10 +78,6 @@ describe('calculateTotals', () => {
       expect(calculateTotals(cartWith(200), WELCOME10).shipping).toBe(0)
     })
 
-    it('gives free shipping below the threshold with a free-shipping code', () => {
-      expect(calculateTotals(cartWith(38), FREESHIP).shipping).toBe(0)
-    })
-
     it('does not charge shipping for an empty cart', () => {
       const totals = calculateTotals([], null)
 
@@ -113,6 +115,28 @@ describe('calculateTotals', () => {
     it('applies without a discount at and above $150', () => {
       expect(calculateTotals(cartWith(FREE_SHIPPING_THRESHOLD), null).shipping).toBe(0)
       expect(calculateTotals(cartWith(FREE_SHIPPING_THRESHOLD - 1), null).shipping).toBe(SHIPPING_FLAT)
+    })
+  })
+
+  describe('FREESHIP minimum spend', () => {
+    it('gives free shipping at the $50 minimum and just above it', () => {
+      expect(calculateTotals(cartWith(50), FREESHIP).shipping).toBe(0)
+      expect(calculateTotals(cartWith(51), FREESHIP).shipping).toBe(0)
+    })
+
+    it('falls back to the standard rate below the $50 minimum', () => {
+      // The code does not apply, and $49.99 is also below the $150 automatic threshold.
+      const totals = calculateTotals(cartWith(49.99), FREESHIP)
+
+      expect(totals.discountApplies).toBe(false)
+      expect(totals.discountAmount).toBe(0)
+      expect(totals.shipping).toBe(SHIPPING_FLAT)
+      expect(totals.total).toBeCloseTo(61.99, 2) // 49.99 + 8 shipping + 4.00 tax
+    })
+
+    it('overrides the $150 automatic threshold once the minimum is met', () => {
+      // $120 merchandise subtotal: above the FREESHIP minimum, below the automatic threshold.
+      expect(calculateTotals(cartWith(120), FREESHIP).shipping).toBe(0)
     })
   })
 })

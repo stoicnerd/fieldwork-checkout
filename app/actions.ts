@@ -11,7 +11,13 @@ const DISCOUNT_CODES: Record<string, Discount> = {
     value: 25,
     minSubtotal: 200,
   },
-  FREESHIP: { code: 'FREESHIP', label: 'Free shipping', type: 'shipping', value: 0 },
+  FREESHIP: {
+    code: 'FREESHIP',
+    label: 'Free shipping on orders of $50 or more',
+    type: 'shipping',
+    value: 0,
+    minSubtotal: 50,
+  },
 }
 
 export type ApplyDiscountResult =
